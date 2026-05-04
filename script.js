@@ -36,7 +36,8 @@ function handleClick(row, col) {
         return;
       }
       currentPlayer = currentPlayer === "red" ? "yellow" : "red";
-      currentPlayerName = currentPlayer === "red" ? player1Input.value : player2Input.value;
+      currentPlayerName =
+        currentPlayer === "red" ? (player1Input.value || "Player 1") : (player2Input.value || "Player 2");
       turnMessage.textContent = `${currentPlayerName}'s Turn`;
       break;
     }
@@ -49,6 +50,8 @@ function updateBoard() {
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++) {
       const cell = cells[index++];
+      // Always reset visual state first so resetGame doesn't leave stale classes behind.
+      cell.classList.remove("red", "yellow");
       if (gameBoard[row][col]) {
         cell.classList.add(gameBoard[row][col]);
       }
